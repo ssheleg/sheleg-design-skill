@@ -1,3 +1,15 @@
+## 1.68.1 (2026-11-28): coss ui, the one other kit on the shadcn/ui contract
+
+Owner order 2026-11-28 13:27 UTC (Telegram, relayed by the Fabric CEO, request 6279898a): take what is useful from `cosscom/ui` into the design skill. Report: https://github.com/ssheleg/sheleg-design-skill/tree/main/docs/reports/2026-11-28-cosscom-ui
+
+- **`COMPONENT_LAYER.md`** gains *Another kit on the same contract: coss ui*: what it is (Base UI, Tailwind v4,
+  React 19, a shadcn registry under `@coss`), the token pairs a pack must map beyond shadcn's names, three
+  patterns worth taking without the kit (a 44 px coarse-pointer hit area on dense controls, `render` in place
+  of `asChild`, state in data attributes), when to choose it over `shadcn/ui` and when not, four cases, and an
+  untested mark until the mount trial in B-153 passes. `shadcn/ui` stays the default.
+- **`KNOWLEDGE_PROVENANCE.md`** rows 21 to 23 (`derived`, MIT, one commit-pinned file each). **`SKILL.md`** points
+  at the new section from the component layer paragraph.
+
 ## 1.68.0 (2026-11-23): UI mechanics (control profiles, iPad, screen ceilings)
 
 Operator order 2026-11-23 00:47 Europe/Warsaw (Telegram, relayed by the Fabric CEO, request dcc725be): simple, grouped screens with few actions that a user new to the app understands, checked by the pipeline. Research: https://github.com/ssheleg/sheleg-design-skill/tree/main/docs/reports/2026-11-23-ui-guidelines

@@ -9,6 +9,13 @@ was shipped on the strength of an argument rather than an observation.
 
 Seeded 2026-08-10 by the `2026-08-10-skill-audit` run. **Rows at `never`: 1** (REQ-10, carried to board B-004). Extended 2026-08-12 by the `pigeonhole` run with twenty rows, none of them `never`.
 
+## Release candidate: v1.68.1 (2026-11-28)
+
+coss ui recorded as the one other kit on the `shadcn/ui` contract (COMPONENT_LAYER section, provenance rows 21 to 23,
+SKILL.md pointer, report `docs/reports/2026-11-28-cosscom-ui/`). Evidence: `npm test` exit 0 on the candidate
+tree; the registry readback (`button.json`, `ui.json` answering 200) on 2026-11-28. The kit itself is untested
+here (B-153). The PR CI run and the tag release run are named in docs/HANDOFF.md.
+
 ## Release candidate: v1.68.0 (2026-11-23)
 
 UI mechanics: MOBILE_SURFACES control profiles, iPad and recipes; LAYOUT_CRAFT screen ceilings; CREATIVE_DIRECTOR UIM-24

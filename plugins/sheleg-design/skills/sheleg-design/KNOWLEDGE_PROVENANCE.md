@@ -50,6 +50,9 @@ in this file.
 | 18 | pbakaus/impeccable @ `12b25ae25848202ce7a9092442198ada5c4fd984` | `plugin/skills/impeccable/reference/craft-floor.md` | `96e2e6bd4fcf9a2c6da65fb029f96d9176308fae2efd9d8653d3b8d838960e07` | derived | 2026-10-07 | https://github.com/pbakaus/impeccable/blob/12b25ae25848202ce7a9092442198ada5c4fd984/plugin/skills/impeccable/reference/craft-floor.md |
 | 19 | pbakaus/impeccable @ `12b25ae25848202ce7a9092442198ada5c4fd984` | `plugin/skills/impeccable/reference/animate.md` | `94b4ce6299fea93d9f256b2d25705961a76bc5ea940c56db4145686ebc99df1b` | derived | 2026-10-07 | https://github.com/pbakaus/impeccable/blob/12b25ae25848202ce7a9092442198ada5c4fd984/plugin/skills/impeccable/reference/animate.md |
 | 20 | anthropics/skills @ `41bbe19d1a1a7eaab5e7bb9050a417e5c6cffc8f` | `skills/frontend-design/SKILL.md` | `d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3` | derived | 2026-10-07 | https://github.com/anthropics/skills/blob/41bbe19d1a1a7eaab5e7bb9050a417e5c6cffc8f/skills/frontend-design/SKILL.md |
+| 21 | cosscom/ui @ `106c20b698cad8f7a3f549fd55747a641c8cfd40` | `packages/ui/src/components/button.tsx` | `72d778f64be0b407ac771d8738dacd9dd477191580f6a5be098768fb2a559dc7` | derived | 2026-11-28 | https://github.com/cosscom/ui/blob/106c20b698cad8f7a3f549fd55747a641c8cfd40/packages/ui/src/components/button.tsx |
+| 22 | cosscom/ui @ `106c20b698cad8f7a3f549fd55747a641c8cfd40` | `packages/ui/src/styles/globals.css` | `bfdc6c02403267b5a63c90c1358f822d21acdf2b1dcac34e4bec16df38bc45d3` | derived | 2026-11-28 | https://github.com/cosscom/ui/blob/106c20b698cad8f7a3f549fd55747a641c8cfd40/packages/ui/src/styles/globals.css |
+| 23 | cosscom/ui @ `106c20b698cad8f7a3f549fd55747a641c8cfd40` | `apps/ui/content/docs/(root)/radix-migration.mdx` | `c95bd6029a059eb4ee11a6c55f6af1fc2c67710087a1a0948518be616a4975dd` | derived | 2026-11-28 | https://github.com/cosscom/ui/blob/106c20b698cad8f7a3f549fd55747a641c8cfd40/apps/ui/content/docs/(root)/radix-migration.mdx |
 
 Rows 1–6 were first recorded on 2026-09-07 and re-verified on 2026-10-07: rows
 1–5 moved from impeccable `4db7f6b` to `12b25ae` (only `SKILL.md` changed bytes;
@@ -120,6 +123,15 @@ explain, so each one names where it landed.
   text and no detector code was carried over, so all four new rows are `derived`.
   Impeccable's own detector is not run by this pack; the catalogue's linter is
   this pack's code.
+- **Rows 21 to 23**: [`COMPONENT_LAYER.md`](./COMPONENT_LAYER.md), *Another kit on the
+  same contract: coss ui*: the coarse-pointer 44 px hit area (row 21,
+  `button.tsx`), the token pairs beyond shadcn's names (row 22, `globals.css`) and
+  the `render`-for-`asChild` composition (row 23, the Radix migration guide). MIT
+  (copyright coss.com and Origin UI); paraphrased, no code or text carried over,
+  so `derived`. Trust: maintained by Cal.com, 11,237 stars and 585 forks, 65
+  commits in the 90 days to 2026-11-28; its base, `mui/base-ui` (MIT), 11,518
+  stars and pushed the same day. Report:
+  https://github.com/ssheleg/sheleg-design-skill/tree/main/docs/reports/2026-11-28-cosscom-ui
 
 **Kind.** *derived* — the method was read and re-expressed in this pack's own
 words; no source text was carried over, so no source licence rides on it beyond
