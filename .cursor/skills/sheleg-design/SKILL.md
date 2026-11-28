@@ -4,7 +4,7 @@ description: 'Use when deciding how a surface looks or moves: landing, particle/
 license: MIT
 compatibility: Kit/lane commands need node>=16, npx, network. Optional siblings — dataviz, shadcn, migrate-radix-to-base. Each has an in-text fallback when absent or unreachable.
 metadata:
-  version: 1.68.0
+  version: 1.68.1
 ---
 
 # SHELEG Design
@@ -303,8 +303,8 @@ one on taste is not a design decision.
 **It composes rather than competes**, and the mapping is where it goes wrong: an
 undefined custom property falls back silently instead of erroring, and the token remap
 is only one axis of six — so a kit mounted on colors alone still renders in its starter
-look. The mechanics, and who does the work:
-[`COMPONENT_LAYER.md`](./COMPONENT_LAYER.md).
+look. The mechanics, who does the work, and the one other kit on the same contract
+(coss ui, Base UI, with when to pick it): [`COMPONENT_LAYER.md`](./COMPONENT_LAYER.md).
 
 **The boundary — product UI, not the cinematic surface.** Dashboards, admin
 panels, internal tools, chat and agent interfaces: yes, and the answer is yes by

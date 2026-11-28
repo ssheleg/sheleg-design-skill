@@ -1,3 +1,27 @@
+## v1.68.1: coss ui, the one other kit on the shadcn/ui contract (2026-11-28)
+
+- **Objective.** Owner order 2026-11-28 13:27 UTC, relayed by the Fabric CEO (board request 6279898a, thread
+  6f46690f): read `cosscom/ui` and put what is useful into the design skill.
+- **Done.** `COMPONENT_LAYER.md` section *Another kit on the same contract: coss ui* (what it is, token pairs,
+  three patterns, choose and do-not-choose, four cases, untested mark); `KNOWLEDGE_PROVENANCE.md` rows 21 to 23;
+  `SKILL.md` pointer; report `docs/reports/2026-11-28-cosscom-ui/` with the forwarded image in `source/`;
+  backlog B-153; version set 1.68.1. `shadcn/ui` stays the default.
+- **Checks run.** `npm test` exit 0 with `CLAUDE_CONFIG_DIR` and `CODEX_HOME` unset and the user site-packages on
+  `PYTHONPATH`: inside an agent session the installer test reads the real plugin registry (fixed on the open
+  1.69.0 branches) and `r30_owner_process.py` runs with a throwaway HOME that hides a user-installed PyYAML.
+  Neither touches this change.
+- **Decision.** Version 1.68.1, not 1.69.0: two open PRs (#69, #70) already claim 1.69.0 and B-151, B-152; this
+  change takes the patch number and B-153 so neither has to move.
+- **Open.** B-153, the mount trial that drops the untested mark.
+- **Blocked (2026-11-28 19:18 UTC).** PR #72 promoted to ready; its required checks `validate` and `House skill
+  audit` did not start: "The job was not started because your account is locked due to a billing issue" (run
+  46180476176; the nightly validate of 03:39 UTC failed the same way). A payment gate on the GitHub account, not a
+  defect here; the branch rule was not bypassed. Reported to the Fabric CEO (Studio board request 7906a96b, thread
+  b2ef93fe); Fabric wait 5a9c2402, deadline 2026-12-01 19:30 UTC.
+- **Next task.** Once Actions run again: convert PR #72 to draft and back to ready so the required checks run,
+  squash-merge, then tag `v1.68.1` (annotated) on the merge commit, watch the release, then the
+  sshlg-skills pin bump and `npx --yes sshlg-skills@latest update`.
+
 ## v1.68.0: UI mechanics doctrine, sheleg-design part (2026-11-23)
 
 - **Objective.** The operator's order of 2026-11-23 00:47 (request dcc725be): screens that are beautiful and
