@@ -41,7 +41,7 @@ the same contract: coss ui*; provenance rows 21 to 23 in `KNOWLEDGE_PROVENANCE.m
 | Primitives | Base UI, `@base-ui/react` 1.9.0; Radix only in the legacy `apps/origin` | `packages/ui/package.json`; `apps/origin/package.json` |
 | Styling | Tailwind CSS v4 (peer `>=4.1.17 <5`), CSS variables, `@theme inline` | `packages/ui/package.json`; `packages/ui/src/styles/globals.css` |
 | Stack | React 19, Next.js 16 for the docs app | `packages/ui/package.json` peers |
-| Components | 56 in `packages/ui/src/components`; the registry lists 59 ui items, 532 blocks (particles), 9 lib, 3 hooks, 3 fonts, 2 styles | `ls`; `apps/ui/registry.json` (608 items) |
+| Components | 56 in `packages/ui/src/components`; the registry lists 59 ui items, 532 blocks (531 particle files), 9 lib, 3 hooks, 3 fonts, 2 styles | `ls`; `apps/ui/registry.json` (608 items) |
 | Distribution | shadcn registry, `npx shadcn@latest add @coss/<name>`; `@coss` is in shadcn's registry index, health 96.3, ranking 97.0, first observed 2026-08-24 | `components.json` (`$schema` shadcn); `registries.json` read 2026-11-28 |
 | Tokens | shadcn names plus `--info`, `--success`, `--warning` (each with `-foreground`), `--destructive-foreground`, `--code`, `--code-foreground`, `--code-highlight`; one `--radius`, steps by `calc()` | `globals.css` lines 9 to 69 and 162 onward |
 | Accessibility | Base UI supplies roles, focus and keyboard; buttons draw a focus ring on `focus-visible`; a 44 px hit area on coarse pointers through `::after` | `packages/ui/src/components/button.tsx` line 11 |
@@ -63,8 +63,8 @@ kit: the coarse-pointer hit area that keeps a dense look above the 44 px house l
 look.
 
 **Versus shadcn/ui.** Same model (copy into the repo, own the code) and CLI. coss is Base UI native and
-publishes a Radix migration; it ships primitives shadcn/ui lacks (OTP field, number field, meter, segmented
-control, autocomplete, toolbar, preview card) and a chat kit. It requires Tailwind v4 and React 19, and it
+publishes a Radix migration; it ships primitives shadcn/ui lacks (number field, meter, segmented control,
+autocomplete, toolbar) and a chat kit; OTP and hover preview exist in both (shadcn's `input-otp`, `hover-card`). It requires Tailwind v4 and React 19, and it
 arrives in Cal.com's look, so it needs the full six-axis adapter.
 
 ## Tested or untested

@@ -69,7 +69,7 @@ the Cal.com design system), read at commit `106c20b` (rows 21 to 23 of
 CSS v4 only (peer range `>=4.1.17 <5`) and React 19. It ships as a shadcn registry, so the
 same copy-into-your-repo model and the same CLI: `npx shadcn@latest add @coss/<name>`.
 The `@coss` namespace is listed in shadcn's registry index (health 96 of 100 on
-2026-11-28). Around the components: 532 ready compositions it calls particles (forms,
+2026-11-28). Around the components: about 530 ready compositions it calls particles (forms,
 menus, empty states, pickers) and a chat kit.
 
 **Token mapping.** Its contract is shadcn's names (`--background`, `--foreground`,
@@ -102,10 +102,9 @@ identity, and the pack replaces them on the six axes, not only on colour.
 **Choose it over the default when** (record the reason beside the kit):
 
 - the project already runs on Base UI or is leaving Radix;
-- the product needs controls the default does not ship as primitives (one-time code,
-  number field, meter, segmented control, autocomplete, toolbar, preview card) or a chat
-  surface, and its particles save composition work on dense settings, booking or
-  onboarding screens;
+- the product needs controls the default does not ship as primitives (number field,
+  meter, segmented control, autocomplete, toolbar) or a chat surface, and its particles
+  save composition work on dense settings, booking or onboarding screens;
 - Tailwind CSS v4 and React 19 are already in place.
 
 **Do not choose it when:**
