@@ -13,7 +13,13 @@
 - **Decision.** Version 1.68.1, not 1.69.0: two open PRs (#69, #70) already claim 1.69.0 and B-151, B-152; this
   change takes the patch number and B-153 so neither has to move.
 - **Open.** B-153, the mount trial that drops the untested mark.
-- **Next task.** After merge: tag `v1.68.1` (annotated) on the merge commit, watch the release, then the
+- **Blocked (2026-11-28 19:18 UTC).** PR #72 promoted to ready; its required checks `validate` and `House skill
+  audit` did not start: "The job was not started because your account is locked due to a billing issue" (run
+  46180476176; the nightly validate of 03:39 UTC failed the same way). A payment gate on the GitHub account, not a
+  defect here; the branch rule was not bypassed. Reported to the Fabric CEO (Studio board request 7906a96b, thread
+  b2ef93fe); Fabric wait 5a9c2402, deadline 2026-12-01 19:30 UTC.
+- **Next task.** Once Actions run again: convert PR #72 to draft and back to ready so the required checks run,
+  squash-merge, then tag `v1.68.1` (annotated) on the merge commit, watch the release, then the
   sshlg-skills pin bump and `npx --yes sshlg-skills@latest update`.
 
 ## v1.68.0: UI mechanics doctrine, sheleg-design part (2026-11-23)
