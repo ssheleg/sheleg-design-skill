@@ -229,6 +229,11 @@ These are not stylistic preferences. Each one is a defect with a known failure.
   and clip-path unconditionally safe, which the budget above replaces.
 - **`backdrop-filter` on a scrolling container** — continuous GPU repaint. Blur
   belongs on fixed or sticky elements.
+- **`backdrop-filter` over a live WebGL or canvas scene (N6).** The blur samples the scene under it again on
+  every frame. In Safari on a MacBook a WebGL scene ran at 56 to 60 fps with no blur over the canvas and at
+  17 fps with one (2026-12-02, the [character case](./CREATIVE_DIRECTOR.md#the-character-case-2026-12-02)).
+  Over a live scene use an opaque or pre-tinted panel; blur only over a still poster. Frame budgets and their
+  measurement belong to `sheleg-dev`'s `frontend-performance`.
 - **Grain and noise on a scrolling container** — same reason. Put them on a
   `position: fixed; pointer-events: none` layer.
 - **`will-change` left behind** — it is a hint for motion about to happen, not a

@@ -1,3 +1,22 @@
+## 1.69.0 (2026-12-02): brand character, judging and the never and keep register
+
+Order 680 (2026-12-02, relayed by the Fabric CEO from the site's board request 200cff5c; the agents base's case
+f4746626): six design and media norms from one day's work on a brand character, and the rule that praise and
+corrections become norms the same day, at the harness level and not repeated by the owner. Each norm was merged into
+the section that already owned its subject; nothing was added beside the canon.
+
+- **`CREATIVE_DIRECTOR.md`**: the standing taste profile is a never and keep register that grows the same day, each
+  rule with the owner's quote, and a rule that holds for every surface also becomes a marker row (N2, order 680);
+  Act 2 gains *A brand character has one source* (N1); *First time right* item 6 adds the pick with its reason, one
+  judge of another model family and a third on disagreement (N3), and item 7 judges at the size shown (N4); a new
+  *The character case, 2026-12-02* table maps N1 to N6 to where each binds and its evidence.
+- **`VISUAL_REVIEW.md`**: two *Fitness* disqualifiers, judged only larger than shown (N4) and a social image read
+  from a cache (N5, a new file name checked the way a crawler fetches it; discoverability stays with `seo-llmo`).
+- **`MOTION_DOCTRINE.md`**: a forbidden form, `backdrop-filter` over a live WebGL or canvas scene (N6; Safari on a
+  MacBook 56 to 60 fps without the blur, 17 with it); frame budgets stay with `sheleg-dev`'s `frontend-performance`.
+- **`SLOP_MARKERS.md`**: section *Brand character, share images and live scenes* with V050 (character redrawn per
+  picture), V051 (changed share image under the old URL) and V052 (blur over a live scene); catalogue 2026-12-02.
+
 ## 1.68.0 (2026-11-23): UI mechanics (control profiles, iPad, screen ceilings)
 
 Operator order 2026-11-23 00:47 Europe/Warsaw (Telegram, relayed by the Fabric CEO, request dcc725be): simple, grouped screens with few actions that a user new to the app understands, checked by the pipeline. Research: https://github.com/ssheleg/sheleg-design-skill/tree/main/docs/reports/2026-11-23-ui-guidelines

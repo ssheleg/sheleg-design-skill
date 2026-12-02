@@ -1,3 +1,19 @@
+## v1.69.0: brand character, judging and the never and keep register (2026-12-02)
+
+- **Objective.** Order 680 (2026-12-02, relayed by the Fabric CEO from the site's board request 200cff5c; the agents
+  base's case f4746626): carry six design and media norms (N1 to N6) into the canon, with the rule that praise and
+  corrections become keep and never rules the same day, at the harness level.
+- **Done here.** CREATIVE_DIRECTOR: the never and keep register beside the taste profile (N2, order 680), *A brand
+  character has one source* in Act 2 (N1), *First time right* items 6 and 7 (N3, N4), the table *The character case,
+  2026-12-02*. VISUAL_REVIEW *Fitness*: N4 and N5. MOTION_DOCTRINE forbidden forms: N6. SLOP_MARKERS V050 to V052.
+  Mirror `.cursor/` synced. Gate: `npm test` exit 0 on the branch.
+- **Cross references only.** N5's discoverability side is `seo-llmo`'s, N6's frame budgets are `sheleg-dev`'s
+  `frontend-performance`; those repositories were not edited.
+- **Version note.** Open PRs #69 and #70 also claim 1.69.0 and #72, #74 claim 1.68.1: whichever merges next takes the
+  next free number on rebase.
+- **Next task.** After merge: annotated tag `v1.69.0` on the merge commit, confirm the GitHub release and the npm
+  package, then the sshlg-skills pin bump so `npx sshlg-skills update` installs 1.69.0.
+
 ## v1.68.0: UI mechanics doctrine, sheleg-design part (2026-11-23)
 
 - **Objective.** The operator's order of 2026-11-23 00:47 (request dcc725be): screens that are beautiful and

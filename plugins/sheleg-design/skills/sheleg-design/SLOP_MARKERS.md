@@ -1,6 +1,6 @@
 # Slop markers — the visual floor
 
-**Catalogue version: 2026-10-07.** Reviewed at every release, because the target
+**Catalogue version: 2026-12-02.** Reviewed at every release, because the target
 moves: the advice that cured last year's generated look is part of this year's
 generated look (the "three default looks" below were themselves anti-slop advice
 once). A marker is never edited into a different marker; a retired one keeps its
@@ -19,6 +19,7 @@ id and its row, marked `retired`, and ids are not reused.
 - Motion, the doctrine's forbidden forms included
 - Mobile
 - Platform
+- Brand character, share images and live scenes
 - Retired markers
 - Sources
 
@@ -193,6 +194,17 @@ npx sheleg-design-skill --self-test
 |---|---|---|---|---|---|---|---|---|
 | V049 | platform | S2 | One platform dressed in the other's uniform: a floating action button and ripple on iOS, iOS chrome on Android. | Users trust controls that behave like the rest of their phone. | Each platform's own components and conventions. | `review` | A cross-platform brand component the brief records. | [ms], [ios] |
 
+## Brand character, share images and live scenes
+
+Added 2026-12-02 from the character case in [`CREATIVE_DIRECTOR.md`](./CREATIVE_DIRECTOR.md) (rules N1, N5 and
+N6), the first rows that entered the floor through the never and keep register.
+
+| id | group | severity | tell | why | instead | check | exception | source |
+|---|---|---|---|---|---|---|---|---|
+| V050 | content | S1 | A brand character or mascot drawn again by an image model for each picture. | Every regeneration is a new face, so the viewer meets a different being on every surface. | Render the character from its one master (code or a 3D file); let the model compose only the scene around it. | `review` | A sketch or mood frame that is labelled as not the character. | [cd] |
+| V051 | platform | S2 | A changed share image published under the URL of the old one. | Chat previews and crawlers keep an image by URL, so people keep seeing the old picture. | A new file name for every changed share image, checked by fetching the page the way a crawler does. | `review` | The first publication of an image. | [vr] |
+| V052 | motion | S1 | `backdrop-filter` over a live WebGL or canvas scene. | The blur samples the moving scene again on every frame; measured in Safari, 56 to 60 fps fell to 17. | An opaque or pre-tinted panel over a live scene; blur only over a still poster. | `review` | A scene that is paused or replaced by its still while the blurred layer is shown. | [md] |
+
 ## Retired markers
 
 None yet. A retired marker keeps its row here with `retired` in the severity
@@ -221,3 +233,5 @@ Apache-2.0.
 [ms]: ./MOBILE_SURFACES.md
 [cl]: ./COMPONENT_LAYER.md
 [ae]: ./ACCESSIBILITY_EVIDENCE.md
+[cd]: ./CREATIVE_DIRECTOR.md
+[vr]: ./VISUAL_REVIEW.md
