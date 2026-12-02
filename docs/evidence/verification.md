@@ -9,6 +9,12 @@ was shipped on the strength of an argument rather than an observation.
 
 Seeded 2026-08-10 by the `2026-08-10-skill-audit` run. **Rows at `never`: 1** (REQ-10, carried to board B-004). Extended 2026-08-12 by the `pigeonhole` run with twenty rows, none of them `never`.
 
+## Release candidate: v1.69.1 (2026-12-02)
+
+The installer's routing step runs the installed launcher copy with node and never calls npx (Fabric CEO order 698,
+problem register 77e4cd503bdd). Evidence: `node test/offer_routers_test.js` 5 ok with a recording `npx` on PATH, red on the previous main: `npx was called: --no-install sshlg-skills routers --member sheleg-design`; `npm test` under the Studio build slot. Open PRs #69 and #70 hold 1.69.0
+and #72 and #74 hold 1.68.1; this candidate takes 1.69.1.
+
 ## Release candidate: v1.69.0 (2026-12-02)
 
 Order 680 norms N1 to N6 and the never and keep register: CREATIVE_DIRECTOR, VISUAL_REVIEW, MOTION_DOCTRINE,
