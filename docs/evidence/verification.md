@@ -9,6 +9,12 @@ was shipped on the strength of an argument rather than an observation.
 
 Seeded 2026-08-10 by the `2026-08-10-skill-audit` run. **Rows at `never`: 1** (REQ-10, carried to board B-004). Extended 2026-08-12 by the `pigeonhole` run with twenty rows, none of them `never`.
 
+## Release candidate: v1.69.0 (2026-12-02)
+
+Order 680 norms N1 to N6 and the never and keep register: CREATIVE_DIRECTOR, VISUAL_REVIEW, MOTION_DOCTRINE,
+SLOP_MARKERS V050 to V052. Evidence: `npm test` exit 0 on the candidate tree; `python3 test/validate.py` OK (6886
+checks, 52 marker rows); no U+2014 in added lines. The PR and the tag release are named in docs/HANDOFF.md.
+
 ## Release candidate: v1.68.0 (2026-11-23)
 
 UI mechanics: MOBILE_SURFACES control profiles, iPad and recipes; LAYOUT_CRAFT screen ceilings; CREATIVE_DIRECTOR UIM-24

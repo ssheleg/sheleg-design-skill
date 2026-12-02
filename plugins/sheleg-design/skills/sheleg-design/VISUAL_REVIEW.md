@@ -48,7 +48,14 @@ A capture is **not** a visual-pass, and may not be promoted to one, when:
   about `/pricing`, and a populated frame cannot pass an empty-state claim;
 - **the wrong viewport** answered a viewport-specific claim;
 - **the fonts had not rendered** — a frame captured before webfonts settle shows
-  fallback metrics, which is a different layout than the one shipped.
+  fallback metrics, which is a different layout than the one shipped;
+- **it was judged only larger than it is shown (N4)**: a surface a person meets small is judged at that size
+  too, a chat or social preview at 320 px wide, an icon at 32 px, a hero at phone width. A large render alone
+  cannot pass a claim about how it reads where people meet it;
+- **a social image came from a cache (N5)**: a changed share image is published under a new file name, and
+  the check fetches the page the way a crawler does (its user agent, no cookies, the `og:image` URL it finds)
+  and confirms the new URL and its bytes. A preview that still shows the old image means the URL was reused.
+  Whether machines find the page at all belongs to `seo-llmo`.
 
 When none of the above can be checked because **no runtime capture is
 available**, the claim is recorded as **`unverified`**, not as a pass. Static
