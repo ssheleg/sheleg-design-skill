@@ -1,3 +1,10 @@
+## 1.69.2 (2026-12-02): the X link opens the profile, not the follow dialog
+
+- **README's link to @sshlg93 is the profile itself.** It pointed at `x.com/intent/follow`, which
+  opens X's follow dialog instead of the profile; it now points at https://x.com/sshlg93, with the
+  visible text unchanged. Owner order of 2026-12-02, relayed by the Fabric CEO. Nothing else changes.
+  1.69.1 is claimed by the open #76, so this patch takes 1.69.2.
+
 ## 1.69.0 (2026-12-02): brand character, judging and the never and keep register
 
 Order 680 (2026-12-02, relayed by the Fabric CEO from the site's board request 200cff5c; the agents base's case
