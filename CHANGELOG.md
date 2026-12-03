@@ -1,3 +1,30 @@
+## 1.70.0 (2026-12-03): every delivery ends on the art director's verdict (R67)
+
+Board request ecde6c60 (relayed by the Fabric CEO) asked this skill to carry the owner's standing rule of
+2026-12-01, kept in the agents database as R67: an art director closes every piece of design work, the panel that
+informs the decision is several judging agents, and work starts from a single prompt.
+
+- **`ART_DIRECTOR.md`** (new). Three outcomes (accept, iterate with directives, reject), always written down. The art
+  director is Claude Opus (the owner's model choice of 2026-11-28). Judges: three or more model families, none shared
+  with the generator, scoring blind; a criterion whose scores sit 0.3 or more apart gets a written ruling. The
+  checklist blocks an accept until TTFB is 800 ms or less, FPS 50 or more on a mid-range phone, the scene lightens on
+  weak hardware, reduced motion holds, contrast reaches 4.5:1 over the real backdrop, the phone layout carries hero,
+  action and contact within two screens, both OG images exist and read at preview size, SEO and AEO are in the served
+  HTML and every value comes from the brand pack. A row nobody measured reads `unknown` and blocks like a failure.
+  Seven principles open the file (impression before explanation, the hero survives, sharp controls over a soft
+  backdrop, the phone gets the better version, speed is design, the preview is designed, one token source per
+  company); five rounds is the ceiling.
+- **`templates/one-prompt-brief.md`** (new). One sentence in, a full brief out: silent topics take the sheet's
+  defaults, and real gaps are listed with the assumption work continues on.
+- **The director record gains `Verdict`, owed by every surface class**, and `--check-record` checks it: no accept over
+  a `fail` or `unknown` row or on a panel under three families; no judge from the generator's family; judges marked
+  blind; an Opus art director; every checklist row present, a measured pass with its number, `n/a` with a reason;
+  rounds 1 to 5 with no iterate at the fifth; directives written `criterion → change`; a reject or a replaced hero
+  with its reason. **A record that passed under 1.69 fails until it carries a `Verdict`**; a declined record is
+  unaffected.
+- `CREATIVE_DIRECTOR.md` (Act 4 and the record section), `SKILL.md` (load on demand), `KNOWLEDGE_PROVENANCE.md` (row
+  W13), the README, `install.sh` and `test/validate.py` follow; `test/record_test.js` gains a case per rule.
+
 ## 1.69.2 (2026-12-02): the X link opens the profile, not the follow dialog
 
 - **README's link to @sshlg93 is the profile itself.** It pointed at `x.com/intent/follow`, which

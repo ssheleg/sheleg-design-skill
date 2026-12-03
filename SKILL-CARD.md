@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Pack and skill | `sheleg-design` |
-| Version | `1.69.2` |
+| Version | `1.70.0` |
 | License | MIT |
 | Source | https://github.com/ssheleg/sheleg-design-skill |
 

@@ -29,6 +29,30 @@ npx sheleg-design-skill --lint src/billing @ a91c0de — 0 S1, 0 S2, 0 S3, 0 wai
 
 n/a — product surface; the product profile's G items run in the pipeline's visual gate.
 
+## Verdict
+
+Decision: accept
+Iteration: 1 of 5
+Director: Claude Opus 5.5
+Generator: anthropic/claude-opus-5.5
+Judges: blind — saw the render, the brief and the criteria, not the generator
+- google/gemini-4-carbon — 0.80 — states read clearly
+- openai/gpt-6-astra — 0.77 — type ramp consistent
+- moonshot/kimi-k3 — 0.79 — no raw values
+Disputed: none
+Checklist:
+- TTFB: pass — 380 ms
+- FPS: pass — 60 on a mid phone
+- Low-end: pass — the scene drops to one layer
+- Reduced motion: pass — captured, fades only
+- Contrast: pass — 5.4:1 on the busiest band of the background
+- Mobile: pass — action and contacts in screen 1
+- OG variants: pass — 2
+- OG platforms: pass — both read at 320 px
+- SEO and AEO: pass — JSON-LD and the answer in served HTML
+- Tokens: pass — lint 0 S1, no raw values
+Hero: kept — the product shot unchanged
+
 ## Open
 
 Whether the table defaults to this month or the billing period.
