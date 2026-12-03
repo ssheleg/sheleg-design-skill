@@ -9,6 +9,12 @@ was shipped on the strength of an argument rather than an observation.
 
 Seeded 2026-08-10 by the `2026-08-10-skill-audit` run. **Rows at `never`: 1** (REQ-10, carried to board B-004). Extended 2026-08-12 by the `pigeonhole` run with twenty rows, none of them `never`.
 
+## Release candidate: v1.70.0 (2026-12-03)
+
+Adds the art director's closing verdict and the single-prompt brief template (CHANGELOG 1.70.0 lists the files).
+Watched on the candidate tree: the repository gate passed with the umbrella's routed-trigger check run against its
+current main, and every version place reads 1.70.0.
+
 ## Release candidate: v1.69.3 (2026-12-03)
 
 Covers 1.69.2 and 1.69.3. README's link to @sshlg93 is `https://x.com/sshlg93` (owner order of 2026-12-02, relayed by
