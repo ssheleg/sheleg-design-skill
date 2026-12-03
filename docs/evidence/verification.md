@@ -9,6 +9,12 @@ was shipped on the strength of an argument rather than an observation.
 
 Seeded 2026-08-10 by the `2026-08-10-skill-audit` run. **Rows at `never`: 1** (REQ-10, carried to board B-004). Extended 2026-08-12 by the `pigeonhole` run with twenty rows, none of them `never`.
 
+## Release candidate: v1.69.3 (2026-12-03)
+
+Covers 1.69.2 and 1.69.3. README's link to @sshlg93 is `https://x.com/sshlg93` (owner order of 2026-12-02, relayed by
+the Fabric CEO). Evidence: `git grep -n 'https://x\.com/intent'` prints nothing at the tag; the version is 1.69.3 in
+every version place; the repository gate ran on the candidate tree on the Mac Studio through its build queue.
+
 ## Release candidate: v1.69.0 (2026-12-02)
 
 Order 680 norms N1 to N6 and the never and keep register: CREATIVE_DIRECTOR, VISUAL_REVIEW, MOTION_DOCTRINE,
