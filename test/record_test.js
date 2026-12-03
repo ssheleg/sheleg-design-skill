@@ -110,8 +110,8 @@ const FLAG = fixture("flagship-valid.md");
 // ------------------------------------------------------------ valid records
 
 caseRun("a full flagship record is valid", () => valid(check(FLAG), "flagship-valid.md"));
-caseRun("a product record owes only Brief, Mode, References, Markers, Open", () => valid(check(fixture("product-valid.md")), "product-valid.md"));
-caseRun("an internal record owes only Brief, Mode, Markers, Open", () => valid(check(fixture("internal-valid.md")), "internal-valid.md"));
+caseRun("a product record owes only Brief, Mode, References, Markers, Verdict, Open", () => valid(check(fixture("product-valid.md")), "product-valid.md"));
+caseRun("an internal record owes only Brief, Mode, Markers, Verdict, Open", () => valid(check(fixture("internal-valid.md")), "internal-valid.md"));
 caseRun("an ad record is valid on the ad profile with safe zones", () => valid(check(fixture("ad-valid.md")), "ad-valid.md"));
 caseRun("Mode: declined with a reason is a valid record on its own", () => {
   const r = check(fixture("declined.md"));
@@ -141,7 +141,7 @@ caseRun("the unfilled template is refused field by field", () => {
   const r = check(t);
   assert(r.status === 1, `the copied template passed (exit ${r.status})`);
   const empty = r.out.split("\n").filter((l) => /^\s+[A-Za-z]+: empty/.test(l));
-  assert(empty.length === 16, `expected all 16 fields reported empty, got ${empty.length}:\n${r.out}`);
+  assert(empty.length === 17, `expected all 17 fields reported empty, got ${empty.length}:\n${r.out}`);
 });
 caseRun("a product record without References is refused", () => {
   rejects(check(dropSection(fixture("product-valid.md"), "References")), "References", "missing");
@@ -308,6 +308,77 @@ caseRun("--self-test covers the record rules too", () => {
   const r = cli("--self-test");
   assert(r.status === 0, `self-test exit ${r.status}:\n${r.all.slice(-800)}`);
   assert(/record:/.test(r.out), `the self-test says nothing about the record validator:\n${r.out.slice(-800)}`);
+});
+
+// ------------------------------------------------------------ the art director's verdict (R67)
+
+caseRun("every class owes a Verdict", () => {
+  for (const f of ["flagship-valid.md", "product-valid.md", "internal-valid.md", "ad-valid.md"]) {
+    rejects(check(dropSection(fixture(f), "Verdict")), "Verdict", "missing");
+  }
+});
+caseRun("a declined record still owes no Verdict", () => valid(check(fixture("declined.md")), "declined.md"));
+caseRun("the decision is accept, iterate or reject", () => {
+  rejects(check(mutate(FLAG, "Decision: accept", "Decision: looks good")), "Verdict", "accept, iterate or reject");
+});
+caseRun("unknown is never a pass: accept with an unmeasured item is refused", () => {
+  rejects(check(mutate(FLAG, "- FPS: pass — 60 on a mid phone", "- FPS: unknown — not traced")), "Verdict", "unknown blocks");
+});
+caseRun("accept with a failed item is refused", () => {
+  rejects(check(mutate(FLAG, "- TTFB: pass — 380 ms", "- TTFB: fail — 1240 ms")), "Verdict", "TTFB fail");
+});
+caseRun("iterate with an unknown item is valid when it carries a directive", () => {
+  let t = mutate(FLAG, "Decision: accept", "Decision: iterate");
+  t = mutate(t, "- FPS: pass — 60 on a mid phone", "- FPS: unknown — not traced");
+  t = mutate(t, "Disputed: none", "Disputed: none\nDirective: FPS → trace the hero scroll on a mid phone and cut the particle count until 50");
+  valid(check(t), "iterate + directive");
+});
+caseRun("iterate with no directive is refused", () => {
+  rejects(check(mutate(FLAG, "Decision: accept", "Decision: iterate")), "Verdict", "Directive");
+});
+caseRun("a directive names the criterion it fixes", () => {
+  let t = mutate(FLAG, "Decision: accept", "Decision: iterate");
+  t = mutate(t, "Disputed: none", "Disputed: none\nDirective: make it pop");
+  rejects(check(t), "Verdict", "criterion → change");
+});
+caseRun("reject owes its reason", () => {
+  rejects(check(mutate(FLAG, "Decision: accept", "Decision: reject")), "Verdict", "Reason");
+  let t = mutate(FLAG, "Decision: accept", "Decision: reject");
+  t = mutate(t, "Disputed: none", "Disputed: none\nReason: the hero answers a different product than the brief's job");
+  valid(check(t), "reject + reason");
+});
+caseRun("a pass on a measured item carries its number", () => {
+  rejects(check(mutate(FLAG, "- Contrast: pass — 5.4:1 on the busiest band of the background", "- Contrast: pass — looks fine")), "Verdict", "measured figure");
+});
+caseRun("every checklist item is listed", () => {
+  rejects(check(mutate(FLAG, "- OG variants: pass — 2\n", "")), "Verdict", "OG variants");
+});
+caseRun("n/a owes its reason", () => {
+  rejects(check(mutate(FLAG, "- OG platforms: pass — both read at 320 px", "- OG platforms: n/a")), "Verdict", "n/a needs its why");
+});
+caseRun("three judge families, none the generator's", () => {
+  rejects(check(mutate(FLAG, "- moonshot/kimi-k3", "- anthropic/claude-sonnet-5.5")), "Verdict", "generator's family");
+  rejects(check(mutate(FLAG, "- moonshot/kimi-k3", "- google/gemini-4-neon")), "Verdict", "at least 3");
+});
+caseRun("a short panel cannot accept", () => {
+  const r = check(mutate(FLAG, "- moonshot/kimi-k3", "- google/gemini-4-neon"));
+  assert(r.status === 1 && /Verdict: accept on a short panel/.test(r.out), `a short panel's accept passed:\n${r.out.slice(0, 800)}`);
+});
+caseRun("the judges are blind", () => {
+  rejects(check(mutate(FLAG, "Judges: blind — saw the render, the brief and the criteria, not the generator", "Judges: three models")), "Verdict", "blind");
+});
+caseRun("the art director is an Opus model", () => {
+  rejects(check(mutate(FLAG, "Director: Claude Opus 5.5", "Director: GPT-6 Astra")), "Verdict", "Opus");
+});
+caseRun("at most five iterations, and the fifth does not iterate", () => {
+  rejects(check(mutate(FLAG, "Iteration: 1 of 5", "Iteration: 6 of 5")), "Verdict", "at most 5");
+  let t = mutate(FLAG, "Iteration: 1 of 5", "Iteration: 5 of 5");
+  t = mutate(t, "Decision: accept", "Decision: iterate");
+  t = mutate(t, "Disputed: none", "Disputed: none\nDirective: FPS → cut the particle count");
+  rejects(check(t), "Verdict", "budget is spent");
+});
+caseRun("a replaced hero owes the art director's reason", () => {
+  rejects(check(mutate(FLAG, "Hero: kept — the main image unchanged", "Hero: replaced")), "Verdict", "hero replaced");
 });
 
 // ------------------------------------------------------------ residue

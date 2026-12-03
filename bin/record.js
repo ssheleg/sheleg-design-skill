@@ -25,17 +25,37 @@ const path = require("path");
 
 const FIELDS = [
   "Brief", "Mode", "Taste", "References", "Cast", "Fork", "Rubric", "Critique",
-  "Markers", "Alignment", "Quality", "Signature", "Surfaces", "Haptics", "ADA", "Open",
+  "Markers", "Alignment", "Quality", "Signature", "Surfaces", "Haptics", "ADA", "Verdict", "Open",
 ];
 
 const CLASSES = {
   flagship: FIELDS,
-  product: ["Brief", "Mode", "References", "Markers", "Open"],
-  internal: ["Brief", "Mode", "Markers", "Open"],
-  ad: ["Brief", "Mode", "Taste", "References", "Markers", "Signature", "ADA", "Open"],
+  product: ["Brief", "Mode", "References", "Markers", "Verdict", "Open"],
+  internal: ["Brief", "Mode", "Markers", "Verdict", "Open"],
+  ad: ["Brief", "Mode", "Taste", "References", "Markers", "Signature", "ADA", "Verdict", "Open"],
 };
 
 const MODES = ["new", "redesign", "update", "audit", "declined"];
+
+// The art director's verdict (ART_DIRECTOR.md, agents-database rule R67).
+const DECISIONS = ["accept", "iterate", "reject"];
+const MAX_ITERATIONS = 5;
+const MIN_JUDGE_FAMILIES = 3;
+// The checklist items every verdict lists; each is blocking. `measured` items
+// owe a number when they pass, because their pass condition is a number.
+const CHECKLIST = [
+  { item: "TTFB", measured: true },
+  { item: "FPS", measured: true },
+  { item: "Low-end", measured: false },
+  { item: "Reduced motion", measured: false },
+  { item: "Contrast", measured: true },
+  { item: "Mobile", measured: false },
+  { item: "OG variants", measured: true },
+  { item: "OG platforms", measured: false },
+  { item: "SEO and AEO", measured: false },
+  { item: "Tokens", measured: false },
+];
+const CHECK_STATES = ["pass", "fail", "unknown", "n/a"];
 
 // Words every product claims about itself. A Take or Ban line made only of these
 // (and connectives) decides nothing a second reader could check against a render.
@@ -233,6 +253,88 @@ const RULES = {
     return [];
   },
 
+  Verdict(body) {
+    const out = [];
+    const decisionRaw = labelled(body, "Decision");
+    const decision = decisionRaw ? (decisionRaw.toLowerCase().match(/^[a-z]+/) || [""])[0] : "";
+    if (!DECISIONS.includes(decision)) {
+      out.push(`no \`Decision:\` of accept, iterate or reject${decisionRaw ? ` ("${decisionRaw.slice(0, 30)}")` : ""} — write one of those three words`);
+    }
+
+    const iter = labelled(body, "Iteration");
+    const n = iter ? Number((iter.match(/\d+/) || [])[0]) : NaN;
+    if (!iter || !Number.isInteger(n) || n < 1) out.push("no `Iteration:` number (1 to 5)");
+    else if (n > MAX_ITERATIONS) out.push(`iteration ${n} — at most ${MAX_ITERATIONS}; the fifth verdict stands`);
+    else if (n === MAX_ITERATIONS && decision === "iterate") out.push(`iterate at iteration ${MAX_ITERATIONS} — the budget is spent; the fifth verdict is accept or reject and says so`);
+
+    const director = labelled(body, "Director");
+    if (!director) out.push("no `Director:` line — the art director's model is recorded");
+    else if (!/\bopus\b/i.test(director)) out.push(`Director "${director.slice(0, 40)}" is not an Opus model — the art director runs on Opus by the owner's rule of 2026-11-28`);
+
+    const generator = labelled(body, "Generator");
+    const family = (s) => (s.match(/^\s*([A-Za-z0-9._-]+)\s*\//) || [])[1];
+    const genFamily = generator ? (family(generator) || "").toLowerCase() : "";
+    if (!generator) out.push("no `Generator:` line — the judges are checked against the generator's family");
+    else if (!genFamily) out.push(`Generator "${generator.slice(0, 40)}" names no family — write it as <family>/<model>`);
+
+    const judgesLine = labelled(body, "Judges");
+    if (judgesLine === null) out.push("no `Judges:` line");
+    else if (!/\bblind\b/i.test(judgesLine)) out.push("the `Judges:` line does not say the judges were blind — they see the render, the brief and the criteria, never the generator");
+    // Judge entries: list items whose first token is <family>/<model>, before Checklist:.
+    const beforeChecklist = body.split(/^\s*(?:[-*]\s*)?Checklist\s*:/im)[0];
+    const families = new Set();
+    let sameFamily = null;
+    for (const line of listItems(beforeChecklist)) {
+      const f = family(line.replace(/^\s*(?:[-*+]|\d+[.)])\s+/, ""));
+      if (!f) continue;
+      const fl = f.toLowerCase();
+      if (genFamily && fl === genFamily) sameFamily = f;
+      else families.add(fl);
+    }
+    if (sameFamily) out.push(`a judge of the generator's family (${sameFamily}) — the generator's family never judges its own work`);
+    if (families.size < MIN_JUDGE_FAMILIES) {
+      out.push(`${families.size} judge famil${families.size === 1 ? "y" : "ies"} outside the generator's — at least ${MIN_JUDGE_FAMILIES} needed`);
+      if (decision === "accept") out.push("accept on a short panel — under three families, choose iterate (complete the panel) or reject");
+    }
+
+    const checklistPart = (body.split(/^\s*(?:[-*]\s*)?Checklist\s*:/im)[1] || "");
+    if (!/^\s*(?:[-*]\s*)?Checklist\s*:/im.test(body)) out.push("no `Checklist:` — the verdict lists every blocking item");
+    else {
+      const blocking = [];
+      for (const { item, measured } of CHECKLIST) {
+        const esc = item.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const m = checklistPart.match(new RegExp(`^\\s*[-*+]\\s*${esc}\\s*:\\s*(.*)$`, "im"));
+        if (!m) { out.push(`checklist has no \`${item}:\` item`); continue; }
+        const v = m[1].trim();
+        const state = (v.toLowerCase().match(/^(pass|fail|unknown|n\/a)\b/) || [])[1];
+        if (!state || !CHECK_STATES.includes(state)) { out.push(`checklist ${item}: "${v.slice(0, 30)}" is not pass, fail, unknown or n/a`); continue; }
+        if (state === "n/a" && !reasonAfter(v.replace(/^n\/a/i, ""), "")) out.push(`checklist ${item}: n/a needs its why (the surface sits outside this row's class)`);
+        if (state === "pass" && measured && !/\d/.test(v)) out.push(`checklist ${item}: pass needs the measured figure beside it`);
+        if (state === "fail" || state === "unknown") blocking.push(`${item} ${state}`);
+      }
+      if (decision === "accept" && blocking.length) {
+        out.push(`accept with ${blocking.join(", ")} — ship only when every row passes; unknown blocks exactly as fail does`);
+      }
+    }
+
+    const hero = labelled(body, "Hero");
+    const heroWord = hero ? (hero.toLowerCase().match(/^[a-z]+/) || [""])[0] : "";
+    if (!["kept", "improved", "replaced"].includes(heroWord)) out.push("no `Hero:` of kept, improved or replaced — the main image is kept and improved across iterations");
+    else if (heroWord === "replaced" && !reasonAfter(hero, "replaced")) out.push("hero replaced with no reason — only the art director's written reason replaces the main image");
+
+    if (decision === "iterate") {
+      const directives = body.match(/^\s*(?:[-*]\s*)?Directive\s*:\s*(.*)$/gim) || [];
+      if (!directives.length) out.push("iterate with no `Directive:` — the next round needs at least one");
+      const bad = directives.filter((l) => !/→|->/.test(l));
+      if (bad.length) out.push(`${bad.length} directive(s) without "criterion → change": "${bad[0].trim().slice(0, 60)}"`);
+    }
+    if (decision === "reject") {
+      const reason = labelled(body, "Reason");
+      if (!reason || contentWords(reason).length < 2) out.push("reject with no `Reason:` — say why the direction is dropped");
+    }
+    return out;
+  },
+
   ADA(body, sections, cls) {
     const na = /^\s*n\/?a\b/i.test(body);
     if (cls === "flagship" || cls === "ad") {
@@ -319,6 +421,21 @@ function checkRecord(text) {
 // A valid flagship record and one planted defect per rule. The full suite with
 // every class, the CLI and the exit codes is test/record_test.js; this half runs
 // from the installed package, where the test tree is not shipped.
+const VALID_VERDICT = [
+  "Decision: accept", "Iteration: 2 of 5", "Director: Claude Opus 5.5", "Generator: anthropic/claude-opus-5.5",
+  "Judges: blind — saw the render, the brief and the rubric",
+  "- google/gemini-4-carbon — 0.84 — the counter reads at phone width",
+  "- openai/gpt-6-astra — 0.78 — table rhythm holds",
+  "- meta/muse-wonder — 0.81 — hero kept, sharper",
+  "Disputed: none",
+  "Checklist:",
+  "- TTFB: pass — 410 ms", "- FPS: pass — 58 on a mid phone", "- Low-end: pass — the counter stops, the table stays",
+  "- Reduced motion: pass — captured, fades only", "- Contrast: pass — 6.8:1 on the hero's brightest band",
+  "- Mobile: pass — trial and contacts in screen 1", "- OG variants: pass — 2", "- OG platforms: pass — both read at 320 px",
+  "- SEO and AEO: pass — JSON-LD and the answer in served HTML", "- Tokens: pass — lint 0 S1, no raw values",
+  "Hero: improved — the counter got tabular figures",
+];
+
 const VALID = [
   "---", "surface_class: flagship", "---",
   "## Brief", "Surface: landing", "Job: start a trial from the first screen", "Constraint: the brand teal", "Falsifier: the trial button is below the fold at 1280×800",
@@ -337,6 +454,7 @@ const VALID = [
   "## Surfaces", "none needed — a marketing page",
   "## Haptics", "n/a — web surface, no haptic engine",
   "## ADA", "Profile: flagship", "Targets: Interaction", "G: 15 PASS / 0 FAIL / 2 N/A", "J: NOT_ASSESSED — no labelled set",
+  "## Verdict", ...VALID_VERDICT,
   "## Open", "Whether the counter replays on revisit.",
 ].join("\n");
 
@@ -355,6 +473,7 @@ const SELF_PLANTS = [
   ["Signature", (t) => t.replace(/Why:[^\n]*\n/, "")],
   ["Haptics", (t) => t.replace("n/a — web surface, no haptic engine", "n/a")],
   ["ADA", (t) => t.replace("G: 15 PASS / 0 FAIL", "G: 14 PASS / 1 FAIL")],
+  ["Verdict", (t) => t.replace("- TTFB: pass — 410 ms", "- TTFB: unknown — not measured")],
 ];
 
 function selfTest(write) {
@@ -410,4 +529,4 @@ function runCheckRecord(opts, io) {
   return 1;
 }
 
-module.exports = { FIELDS, CLASSES, MODES, parse, checkRecord, selfTest, runCheckRecord };
+module.exports = { FIELDS, CLASSES, MODES, CHECKLIST, parse, checkRecord, selfTest, runCheckRecord };

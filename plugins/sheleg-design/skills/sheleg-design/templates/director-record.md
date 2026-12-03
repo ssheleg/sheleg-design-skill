@@ -19,9 +19,11 @@ Exit 0 valid, 1 with the list of missing or empty fields, 2 usage error.
 
 Which fields a class owes (the validator enforces this):
   flagship  every field below; ADA scored on the flagship profile (ADA_RUBRIC.md)
-  product   Brief, Mode, References, Markers, Open
-  internal  Brief, Mode, Markers, Open
-  ad        Brief, Mode, Taste, References, Markers, Signature, ADA (ad profile), Open
+  product   Brief, Mode, References, Markers, Verdict, Open
+  internal  Brief, Mode, Markers, Verdict, Open
+  ad        Brief, Mode, Taste, References, Markers, Signature, ADA (ad profile), Verdict, Open
+Verdict is filled at delivery, after the art director decides (ART_DIRECTOR.md);
+a record checked before the first render reports it missing, like Critique.
 A field a class does not owe may stay empty; once filled, its rule applies.
 
 Declining design work ("no design") is a record too: write `declined` and the
@@ -176,6 +178,38 @@ are NOT_ASSESSED until a labelled set exists.
   FAIL triples: region → defect → change
 ad: the same lines on the ad profile, plus "Safe zones: <placement and result>".
 Any other class: "n/a: <reason>".
+-->
+
+## Verdict
+
+<!--
+The art director's verdict (ART_DIRECTOR.md, rule R67 of the agents database),
+written at delivery. Every class owes it. The validator checks the lines below:
+  Decision: accept | iterate | reject
+  Iteration: 1 of 5            (at most five; the fifth is accept or reject)
+  Director: Claude Opus 5.5    (an Opus model, by the owner's rule of 2026-11-28)
+  Generator: anthropic/claude-opus-5.5
+  Judges: blind (saw the render, the brief and the criteria; not the generator)
+  - google/<model> | 0.82 | <notes>
+  - openai/<model> | 0.74 | <notes>
+  - meta/<model> | 0.79 | <notes>
+  (three or more families before the slash, none of them the generator's)
+  Disputed: <criterion>: <decision and reason>, or none
+  Checklist:
+  - TTFB: pass | fail | unknown | n/a (<reason>), with the number when measured
+  - FPS: ...
+  - Low-end: ...
+  - Reduced motion: ...
+  - Contrast: ... (on the real background)
+  - Mobile: ...
+  - OG variants: ...
+  - OG platforms: ...
+  - SEO and AEO: ...
+  - Tokens: ...
+  (an item not measured is unknown; accept is refused on any fail or unknown)
+  Hero: kept | improved | replaced (replaced owes its reason)
+  Directive: <criterion> → <change>   (iterate owes at least one)
+  Reason: <why>                       (reject owes one)
 -->
 
 ## Open

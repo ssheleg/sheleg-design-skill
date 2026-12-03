@@ -1600,7 +1600,7 @@ def check_floor(script: str, count: int) -> None:
 PLANTS = (
     (
         # A field the template asks for and the validator does not know: the drift
-        # three lists of the same sixteen names grow into first.
+        # three lists of the same seventeen names grow into first.
         "a director-record field the validator does not know",
         "bin/record.js",
         lambda t: t.replace('"Surfaces", "Haptics"', '"Surfaces", "Haptic"', 1),
@@ -5286,7 +5286,8 @@ def validate_slop_markers():
 
 
 RECORD_FIELDS = ("Brief", "Mode", "Taste", "References", "Cast", "Fork", "Rubric", "Critique",
-                 "Markers", "Alignment", "Quality", "Signature", "Surfaces", "Haptics", "ADA", "Open")
+                 "Markers", "Alignment", "Quality", "Signature", "Surfaces", "Haptics", "ADA", "Verdict",
+                 "Open")
 
 
 def validate_director_record():
@@ -5295,7 +5296,7 @@ def validate_director_record():
     The director record (K3) is a template a person copies
     (`templates/director-record.md`), a validator that reads it (`bin/record.js`,
     `--check-record`) and a paragraph in `CREATIVE_DIRECTOR.md` that names its
-    fields. Three lists of the same sixteen names drift one edit at a time, and a
+    fields. Three lists of the same seventeen names drift one edit at a time, and a
     field the template has and the validator does not know is a field nobody checks.
     """
     bundle = ROOT / PLUGIN_DIR / "skills" / PLUGIN
@@ -5304,7 +5305,7 @@ def validate_director_record():
     if not check(tmpl is not None, f"{rel_t}: missing — the director record has no template"):
         return
     heads = tuple(re.findall(r"^## (.+?)\s*$", tmpl, re.M))
-    check(heads == RECORD_FIELDS, f"{rel_t}: fields {heads} are not the record's sixteen, in order "
+    check(heads == RECORD_FIELDS, f"{rel_t}: fields {heads} are not the record's seventeen, in order "
           f"{RECORD_FIELDS}")
     check(re.search(r"^surface_class:", tmpl, re.M) is not None,
           f"{rel_t}: no surface_class header — the class decides which fields are owed")
@@ -5322,7 +5323,7 @@ def validate_director_record():
           "the validator")
     flat = " ".join(sec.split())
     check(", ".join(RECORD_FIELDS[:-1]) + ", " + RECORD_FIELDS[-1] in flat,
-          "CREATIVE_DIRECTOR.md: the record section does not name the sixteen fields in order")
+          "CREATIVE_DIRECTOR.md: the record section does not name the seventeen fields in order")
     print(f"  director record: {len(heads)} template fields, validator and doctrine agree")
 
 

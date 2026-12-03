@@ -343,6 +343,9 @@ from its font-pairing data; A's motion degraded correctly and B's did not"* is
 the sentence that makes the next run's Act 2 sharper. Without it, every fork
 starts from the same ignorance as the first one.
 
+**After the pick, one more decision.** Choosing a direction is not shipping it:
+[`ART_DIRECTOR.md`](./ART_DIRECTOR.md) owns the call that closes the delivery.
+
 **Where the two variations are equally defensible, say so and stop.** Two
 credible directions is a decision for a person, and a director that manufactures
 a preference to look decisive is worse than one that hands over a clean choice
@@ -545,9 +548,9 @@ a chat. Its shape is
 [`templates/director-record.md`](./templates/director-record.md): a header with
 `surface_class` (`flagship`, `product`, `internal` or `ad`) and one `## <Field>`
 per decision — Brief, Mode, Taste, References, Cast, Fork, Rubric, Critique,
-Markers, Alignment, Quality, Signature, Surfaces, Haptics, ADA, Open. The class
+Markers, Alignment, Quality, Signature, Surfaces, Haptics, ADA, Verdict, Open. The class
 decides which fields are owed: a flagship owes all of them, a product screen
-Brief, Mode, References, Markers and Open. The validator holds each field to its
+Brief, Mode, References, Markers, Verdict and Open. The validator holds each field to its
 rule, not just its presence:
 
 ```bash
@@ -559,6 +562,10 @@ profile of "modern, clean" is empty; five references on placeholder hosts are
 none; a `Fork: yes` that never names its rubric compared nothing; a `Markers`
 field that cites no `--lint` run with its revision and counts is a claim. A
 refusal is a record too: `Mode: declined` with the reason passes on its own.
+
+**The record closes on `Verdict`.** [`ART_DIRECTOR.md`](./ART_DIRECTOR.md) says who writes it
+and what it may say; `--check-record` checks its shape. New work can begin from
+[`templates/one-prompt-brief.md`](./templates/one-prompt-brief.md).
 
 **`Open` is not an admission of failure.** It is the line that separates a
 director from a generator: the generator returns something finished-looking with

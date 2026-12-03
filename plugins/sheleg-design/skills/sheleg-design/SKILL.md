@@ -4,7 +4,7 @@ description: 'Use when deciding how a surface looks or moves: landing, particle/
 license: MIT
 compatibility: Kit/lane commands need node>=16, npx, network. Optional siblings — dataviz, shadcn, migrate-radix-to-base. Each has an in-text fallback when absent or unreachable.
 metadata:
-  version: 1.69.3
+  version: 1.70.0
 ---
 
 # SHELEG Design
@@ -230,6 +230,9 @@ decision, not a research conclusion:
   ([`templates/director-record.md`](./templates/director-record.md),
   [`ADA_RUBRIC.md`](./ADA_RUBRIC.md)) — before a flagship renders; checked by
   `--check-record <file>`.
+- **Closing a delivery** ([`ART_DIRECTOR.md`](./ART_DIRECTOR.md),
+  [`templates/one-prompt-brief.md`](./templates/one-prompt-brief.md)): before
+  calling design work done, and before starting new work from a one-line ask.
 - **Where the knowledge came from**
   ([`KNOWLEDGE_PROVENANCE.md`](./KNOWLEDGE_PROVENANCE.md)) — when a rule is
   challenged or copied.
