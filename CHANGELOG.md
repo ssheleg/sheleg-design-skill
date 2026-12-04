@@ -1,3 +1,22 @@
+## 1.70.1 (2026-12-04): the installer's routing step runs the installed launcher with node, never npm
+
+Fabric CEO order 698; problem register 77e4cd503bdd, routed again by the system daily report of 2026-12-04 (board
+request 77edf853). `offerRouters()` spawned `npx --no-install sshlg-skills routers --member sheleg-design` at the end of
+every install. In a fresh HOME, which is how installer tests drive it, that is a cold npm that asks the registry for the
+launcher and gives up; on 2026-12-02 about 15:18 UTC the same call in task-pipeline, run by parallel suites, was a
+storm on the Mac Studio (load 231 on 16 cores), fixed there in task-pipeline 1.121.1. make-skill 0.33.9, super-ux
+0.69.4 and agent-sync 1.23.10 carry the same fix; this member was the last one.
+
+Now the step runs the launcher's own installed copy with node (`~/.sshlg-skills/launcher/<version>-<digest>`, the newest
+with `.complete`; `SSHLG_SKILLS_LAUNCHER` names one), never npm and never the network. It prints the command instead when
+no copy is installed, when the machine's load per core is above `SSHLG_SKILLS_ROUTERS_MAX_LOAD` (default 1.5), or when
+`SSHLG_SKILLS_NO_ROUTERS` is set. The installer is importable (`require.main` guard) so the step can be tested alone.
+Test: `test/offer_routers_test.js` (5 cases, a recording `npx` on PATH proves no call; red on 1.70.0's `bin/cli.js`),
+now part of `npm test`.
+
+Carried from the unmerged branch `fix/routers-no-npx-1.69.4` (prepared as 1.69.4, which 1.70.0 overtook on `main`);
+built as one commit on 1.70.0 with the version places moved to 1.70.1.
+
 ## 1.70.0 (2026-12-03): every delivery ends on the art director's verdict (R67)
 
 Board request ecde6c60 (relayed by the Fabric CEO) asked this skill to carry the owner's standing rule of

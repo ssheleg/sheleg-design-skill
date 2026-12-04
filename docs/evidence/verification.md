@@ -9,6 +9,13 @@ was shipped on the strength of an argument rather than an observation.
 
 Seeded 2026-08-10 by the `2026-08-10-skill-audit` run. **Rows at `never`: 1** (REQ-10, carried to board B-004). Extended 2026-08-12 by the `pigeonhole` run with twenty rows, none of them `never`.
 
+## Release candidate: v1.70.1 (2026-12-04)
+
+The installer's routing step runs the installed launcher copy with node and never calls npx (Fabric CEO order 698,
+problem register 77e4cd503bdd; board request 77edf853). Evidence: `node test/offer_routers_test.js` 5 ok with a
+recording `npx` on PATH, red on 1.70.0's `bin/cli.js` (cases "load above the line" and "a copy without .complete");
+the test now runs in `npm test`; the full gate runs in the Forgejo CI of the release PR.
+
 ## Release candidate: v1.70.0 (2026-12-03)
 
 Adds the art director's closing verdict and the single-prompt brief template (CHANGELOG 1.70.0 lists the files).
